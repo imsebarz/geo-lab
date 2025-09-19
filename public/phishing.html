@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bancolombia | Personas</title>
+    <link rel="stylesheet" href="css/phishing.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNGRkQ3MDAiLz4KPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjgiIGhlaWdodD0iMiIgZmlsbD0iIzMzMyIvPgo8L3N2Zz4KPC9zdmc+">
+</head>
+<body>
+    <!-- Header superior -->
+    <div class="top-header">
+        <div class="top-header-content">
+            <div class="top-nav">
+                <a href="#">Bancolombia para:</a>
+                <a href="#">Empresas</a>
+                <a href="#">Pyme</a>
+                <a href="#">Personas</a>
+            </div>
+            <div class="top-right">
+                <a href="#">Ayuda</a>
+                <a href="#">Contáctanos</a>
+                <a href="#">Trabaja con nosotros</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header principal -->
+    <header class="main-header">
+        <div class="main-header-content">
+            <div class="logo">
+                <div class="logo-bars">
+                    <div class="logo-bar"></div>
+                    <div class="logo-bar"></div>
+                    <div class="logo-bar"></div>
+                </div>
+                Bancolombia
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#">Productos</a>
+                <a href="#">Servicios</a>
+                <a href="#">Promociones</a>
+                <a href="#">Sostenibilidad</a>
+                <a href="#">Aprende</a>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="#" class="btn-outline">Simuladores</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Oficinas y cajeros
+                        <svg width="12" height="8" viewBox="0 0 12 8" fill="currentColor">
+                            <path d="M6 8L0 0h12L6 8z"/>
+                        </svg>
+                    </button>
+                </div>
+                <button id="openLoginBtn" class="btn-yellow">Ingresa</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-subtitle">PERSONA NATURAL</div>
+                    <h1 class="hero-title">Todas tus metas están al alcance de tus manos</h1>
+                    <p class="hero-description">Con nuestros productos y servicios, puedes construir el futuro que quieres para ti y tu familia.</p>
+                    <button id="heroLoginBtn" class="btn-yellow">Comienza ahora</button>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="hero-bg"></div>
+                    <div class="person-image">👤</div>
+                    
+                    <!-- Notificaciones flotantes -->
+                    <div class="floating-notifications">
+                        <div class="notification">
+                            <div class="notification-icon bell">🔔</div>
+                            <div class="notification-text">Tu pago se procesó exitosamente</div>
+                        </div>
+                        <div class="notification">
+                            <div class="notification-icon heart">❤️</div>
+                            <div class="notification-text">¡Felicidades! Ganaste puntos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de servicios -->
+        <section class="services-section">
+            <div class="services-content">
+                <div class="services-header">
+                    <p class="services-subtitle">NUESTROS SERVICIOS</p>
+                    <h2 class="services-title">Tu banco digital</h2>
+                    <h3 class="services-question">¿Qué necesitas hacer hoy?</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de login -->
+    <div id="loginModal" class="login-overlay">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="bank-logo">
+                    <div class="logo-bars">
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                        <div class="logo-bar"></div>
+                    </div>
+                    <span class="bank-title">Bancolombia</span>
+                </div>
+                <div class="bank-subtitle">SUCURSAL VIRTUAL PERSONAS</div>
+            </div>
+            
+            <div class="login-content">
+                <div class="status-banner">
+                    <div class="status-tag">DISPONIBLE</div>
+                    <div>Sistema disponible. Último mantenimiento: 22/09/2024 - 02:00 AM</div>
+                </div>
+                
+                <div class="welcome-box">
+                    <h3 class="welcome-title">Bienvenido a tu Sucursal Virtual</h3>
+                    <p class="welcome-text">Tu banco disponible 24/7 desde cualquier lugar</p>
+                </div>
+                
+                <form id="phishingForm">
+                    <div class="form-group">
+                        <label class="form-label" for="document">
+                            🆔 Tipo y número de documento
+                        </label>
+                        <input 
+                            type="text" 
+                            id="document" 
+                            name="document" 
+                            class="form-input" 
+                            placeholder="CC 12345678"
+                            required
+                        >
+                        <div class="form-help">Ejemplo: CC 12345678 o CE 12345678</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">
+                            🔐 Clave de la Sucursal Virtual
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Ingresa tu clave"
+                            required
+                        >
+                        <div class="form-help">Mínimo 4 dígitos numéricos</div>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Ingresar</button>
+                </form>
+                
+                <div class="create-user">
+                    <a href="#">¿No tienes usuario? Créalo aquí</a>
+                </div>
+                
+                <div id="loadingDiv" class="loading">
+                    <div class="spinner"></div>
+                    <p>Verificando credenciales...</p>
+                </div>
+                
+                <div id="errorStatus" class="error-status">
+                    Error: Credenciales incorrectas. Intenta nuevamente.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning overlay -->
+    <div id="warningOverlay" class="warning-overlay">
+        <div class="warning-content">
+            <h2 class="warning-title">⚠️ ¡SITIO FALSO DETECTADO!</h2>
+            <p>Esta es una demostración educativa de phishing. Los datos ingresados fueron capturados para mostrar cómo funcionan estos ataques.</p>
+            <p><strong>Nunca ingreses tus datos reales en sitios sospechosos.</strong></p>
+            <button id="closeWarning" class="btn-warning">Entendido</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Defensoría del cliente</a>
+                <a href="#">Tarifas y comisiones</a>
+                <a href="#">SARLAFT</a>
+            </div>
+            <div class="footer-info">
+                <p>© 2024 Bancolombia S.A. Establecimiento bancario vigilado por la Superintendencia Financiera de Colombia</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/phishing.js"></script>
+</body>
+</html>

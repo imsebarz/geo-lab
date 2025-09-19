@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Geo Lab</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Panel de Administración</h1>
+            <p>Monitor de Datos Capturados - Laboratorio de Seguridad</p>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ PANEL ADMINISTRATIVO:</strong> Este panel muestra los datos capturados durante las demostraciones del laboratorio. Úsalo solo para fines educativos y de análisis de seguridad.
+        </div>
+        
+        <div id="loginSection" class="login-section">
+            <h3>🔐 Acceso Administrativo</h3>
+            <div class="login-form">
+                <input type="password" id="passwordInput" placeholder="Contraseña de administrador" />
+                <br>
+                <button onclick="login()" class="btn">Acceder al Panel</button>
+            </div>
+            <div id="loginStatus" class="status"></div>
+        </div>
+        
+        <div id="dashboardSection" class="hidden">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalLocations">0</div>
+                    <div class="stat-label">📍 Ubicaciones Capturadas</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="totalAccesses">0</div>
+                    <div class="stat-label">👥 Accesos Registrados</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="uniqueIPs">0</div>
+                    <div class="stat-label">🌐 IPs Únicas</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number" id="phishingAttempts">0</div>
+                    <div class="stat-label">🎣 Intentos de Phishing</div>
+                </div>
+            </div>
+            
+            <div class="data-section">
+                <div class="data-header">
+                    <h3>📍 Datos de Geolocalización</h3>
+                    <button onclick="refreshData()" class="btn refresh-btn">🔄 Actualizar</button>
+                    <button onclick="exportData('geo')" class="btn export-btn">📥 Exportar</button>
+                    <button onclick="clearData('geo')" class="btn clear-btn">🗑️ Limpiar</button>
+                </div>
+                <div class="data-content">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Latitud</th>
+                                <th>Longitud</th>
+                                <th>Precisión</th>
+                                <th>IP</th>
+                                <th>User Agent</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="geoDataTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="data-section">
+                <div class="data-header">
+                    <h3>👥 Registro de Accesos</h3>
+                    <button onclick="exportData('access')" class="btn export-btn">📥 Exportar</button>
+                    <button onclick="clearData('access')" class="btn clear-btn">🗑️ Limpiar</button>
+                </div>
+                <div class="data-content">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Página</th>
+                                <th>Referrer</th>
+                                <th>IP</th>
+                                <th>User Agent</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accessDataTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button onclick="logout()" class="btn btn-danger">🚪 Cerrar Sesión</button>
+                <a href="/" class="btn" style="text-decoration: none; margin-left: 10px;">🏠 Volver al Laboratorio</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

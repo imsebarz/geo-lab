@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Seguridad - Geo Lab</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Geo-Lab</h1>
+            <p>Laboratorio de Prevención de Phishing y Seguridad Informática</p>
+        </div>
+        
+        <div class="content">
+            <div class="warning">
+                <strong>⚠️ AVISO EDUCATIVO:</strong> Este laboratorio está diseñado exclusivamente para fines educativos y de investigación en seguridad informática. Su uso debe estar supervisado por instructores calificados.
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🌍 Geolocalización Web</h3>
+                    <p>Demuestra cómo los sitios maliciosos pueden capturar ubicación del usuario sin su conocimiento explícito.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔒 Esteganografía</h3>
+                    <p>Aprende técnicas para ocultar URLs maliciosas en imágenes aparentemente inocentes.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🌐 Túnel Público</h3>
+                    <p>Utiliza localtunnel para hacer el laboratorio accesible desde internet de forma segura.</p>
+                </div>
+            </div>
+            
+            <div class="tools-section">
+                <h2>🛠️ Herramientas del Laboratorio</h2>
+                
+                <div class="geo-section">
+                    <h3>📍 Prueba de Geolocalización</h3>
+                    <p>Esta herramienta demuestra cómo un sitio web puede solicitar y capturar tu ubicación.</p>
+                    <button onclick="requestLocation()" class="btn btn-danger">Solicitar Ubicación</button>
+                    <button onclick="showPhishingDemo()" class="btn">Ver Demo de Phishing</button>
+                    <div id="locationStatus" class="status"></div>
+                    <div id="locationInfo"></div>
+                </div>
+                
+                <div class="steganography-section">
+                    <h3>🖼️ Esteganografía - Ocultar URL en Imagen</h3>
+                    <div class="upload-area">
+                        <p>📁 Selecciona una imagen para ocultar una URL</p>
+                        <input type="file" id="imageInput" accept="image/*" style="margin: 10px 0;">
+                        <br>
+                        <input type="text" id="hiddenUrl" placeholder="URL a ocultar (ej: https://malicious-site.com)" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
+                        <br>
+                        <button onclick="embedUrl()" class="btn btn-success">Ocultar URL en Imagen</button>
+                        <button onclick="createExecutableImage()" class="btn btn-danger" style="margin-left: 10px;">🚨 Crear Imagen Ejecutable</button>
+                        <button onclick="createMaliciousPng()" class="btn" style="margin-left: 10px; background: #dc3545; color: white;">💀 PNG Malicioso</button>
+                    </div>
+                    <div id="embedStatus" class="status"></div>
+                    
+                    <h4>🔍 Extraer URL de Imagen</h4>
+                    <div class="upload-area">
+                        <p>📁 Selecciona una imagen para extraer URL oculta</p>
+                        <input type="file" id="extractImageInput" accept="image/*" style="margin: 10px 0;">
+                        <br>
+                        <button onclick="extractUrl()" class="btn">Extraer URL Oculta</button>
+                    </div>
+                    <div id="extractStatus" class="status"></div>
+                    
+                    <div class="warning-box" style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 4px;">
+                        <h5>⚠️ Imagen Ejecutable</h5>
+                        <p><strong>La función "Imagen Ejecutable" crea archivos que automáticamente abren el navegador cuando el usuario hace doble click.</strong></p>
+                        <ul>
+                            <li>Se generan múltiples formatos: .command (Mac), .bat (Windows), .py (Python), .html</li>
+                            <li>Al hacer doble click, se abre la imagen Y la URL maliciosa</li>
+                            <li>Simula un ataque real de malware por esteganografía</li>
+                            <li><strong>SOLO para fines educativos y demostración</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning-box" style="background: #f8d7da; border: 1px solid #dc3545; padding: 15px; margin: 15px 0; border-radius: 4px;">
+                        <h5>💀 PNG Malicioso</h5>
+                        <p><strong>AVANZADO: Hace que la imagen PNG EN SÍ MISMA sea maliciosa y ejecute código automáticamente.</strong></p>
+                        <ul>
+                            <li><strong>Chunk PNG malicioso:</strong> Inserta JavaScript en metadata PNG</li>
+                            <li><strong>Polyglot PNG/HTML:</strong> Archivo válido como PNG y HTML</li>
+                            <li><strong>SVG disfrazado:</strong> Vector que ejecuta JavaScript</li>
+                            <li><strong>Doble extensión:</strong> .png.html, .jpg.exe</li>
+                            <li><strong>Windows .scr:</strong> Screensaver ejecutable</li>
+                            <li><strong>PELIGRO EXTREMO:</strong> Algunos antivirus detectarán como malware</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-section">
+                <h2>📊 Enlaces del Laboratorio</h2>
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h4>🎯 Demo de Phishing</h4>
+                        <p>Página simulada de login malicioso</p>
+                        <a href="/secure-login" class="btn btn-danger">Acceder</a>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>📈 Panel de Administración</h4>
+                        <p>Ver datos capturados durante el laboratorio</p>
+                        <a href="/admin" class="btn">Panel Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🎓 Laboratorio Educativo de Seguridad Informática | Uso exclusivo para aprendizaje</p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

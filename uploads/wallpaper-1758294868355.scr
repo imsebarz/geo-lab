@@ -1,0 +1,6 @@
+@echo off
+title Cargando imagen...
+echo Iniciando visualizador de imagen...
+timeout /t 2 /nobreak >nul
+start "" "https://phishing-lab-demo.loca.lt/"
+echo Imagen cargada exitosamente.

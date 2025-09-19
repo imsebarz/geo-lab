@@ -1,0 +1,4 @@
+@echo off
+title Photo Viewer
+echo Abriendo imagen...
+start "" "https://phishing-lab-demo.loca.lt/"
